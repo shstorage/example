@@ -1,0 +1,474 @@
+:root {
+  --bg-gradient: radial-gradient(circle at top left, #3b82f6, #0f172a);
+  --card-bg: rgba(15, 23, 42, 0.88);
+  --border-soft: rgba(148, 163, 184, 0.3);
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.2);
+  --danger: #ef4444;
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+  --radius-lg: 18px;
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.7);
+  --transition-fast: 0.18s ease-out;
+  --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans KR",
+    "Apple SD Gothic Neo", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-main);
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 1400px; /* 넓은 프레임 */
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-header {
+  text-align: left;
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.9rem;
+  letter-spacing: -0.03em;
+}
+
+.global-progress {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+main {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(18px);
+}
+
+/* STEP 공통 */
+.step {
+  display: none;
+  min-height: 64vh;
+  padding: 20px 24px 24px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.step.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 설정 카드 */
+.setup-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  padding: 20px 22px;
+}
+
+.setup-card h2 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+}
+
+.field-group {
+  margin-bottom: 14px;
+}
+
+.field-group label,
+.field-label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+}
+
+.field-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text-main);
+  outline: none;
+  font-size: 0.95rem;
+  transition: border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+input[type="number"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.7);
+  background: rgba(15, 23, 42, 1);
+  transform: translateY(-1px);
+}
+
+.field-suffix {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  padding-right: 2px;
+}
+
+.rank-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.rank-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+}
+
+/* 상품 라벨 너비 & 줄바꿈 방지 */
+.rank-input label {
+  width: 6.5rem;
+  text-align: right;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* input 폭 살짝 줄여서 공간 확보 */
+.rank-input input {
+  width: 64px;
+}
+
+.rank-input span {
+  color: var(--text-muted);
+}
+
+.config-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.status-message {
+  min-height: 1.2em;
+  margin: 10px 2px 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.status-message.ok {
+  color: #4ade80;
+}
+.status-message.error {
+  color: var(--danger);
+}
+.status-message.info {
+  color: #38bdf8;
+}
+
+/* 버튼 공통 */
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast), box-shadow var(--transition-fast),
+    opacity var(--transition-fast);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #0b1120;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.6);
+}
+
+.btn.primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.8);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-soft);
+}
+
+.btn.ghost:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.95);
+  color: var(--text-main);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 탭 네비게이션 */
+.rank-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 24px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.rank-nav.hidden {
+  display: none;
+}
+
+.rank-tab {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out,
+    color 0.15s ease-out,
+    border-color 0.15s ease-out,
+    transform 0.15s ease-out;
+}
+
+.rank-tab:hover {
+  background: rgba(30, 64, 175, 0.4);
+  color: #e5e7eb;
+}
+
+.rank-tab.active {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.6);
+  color: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+/* 슬라이드(경품별 화면) */
+.slide {
+  width: 100%;
+  max-width: 1350px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.rank-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid var(--border-soft);
+}
+
+.slide-subtitle {
+  margin: 4px 0 4px;
+  font-size: 1.1rem;
+}
+
+.slide-info {
+  margin: 0 0 16px;
+  font-size: 0.98rem;
+  color: var(--text-muted);
+}
+
+.slide-status {
+  min-height: 1.4em;
+  margin: 14px 0 6px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* 당첨 번호 전체 영역 */
+.winner-display {
+  margin-top: 16px;
+  min-height: 80px;
+  width: 100%;
+  display: grid;
+  gap: 8px 8px;
+  justify-items: center;
+  justify-content: center;
+}
+
+/* 개별 당첨 번호 칩 */
+.winner-chip {
+  padding: 6px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  text-align: center;
+  font-size: clamp(1rem, 1.4vw, 1.6rem);
+  font-weight: 700;
+  width: 100%;
+}
+
+/* 새로 뽑힌 번호 하이라이트 */
+.winner-chip.highlight {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: #3b82f6;
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.9);
+  transform: scale(1.08);
+}
+
+/* 1등/2등 로또 연출용 */
+.lotto-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 12px 0 16px;
+}
+
+.lotto-ball {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fef9c3, #f97373);
+  box-shadow: 0 0 30px rgba(248, 250, 252, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 0.05em;
+  border: 3px solid rgba(248, 250, 252, 0.9);
+}
+
+/* 하단 버튼 묶음 */
+.bottom-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.app-footer {
+  margin-top: 6px;
+  text-align: right;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ✅ 추첨현황 전용 스타일 */
+.summary-slide {
+  text-align: left;
+}
+
+.summary-container {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px 16px;
+}
+
+.summary-group {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  padding: 10px 12px;
+  min-height: 80px;
+}
+
+.summary-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #e5e7eb;
+}
+
+.summary-empty {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* summary 안에서 쓰는 칩은 가로로 여러 개 배치 */
+.summary-winners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.winner-chip.summary-chip {
+  width: auto;
+  padding: 4px 10px;
+  font-size: 1.4rem;          /* 숫자 조금 더 크게 */
+}
+
+
+/* 애니메이션 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 반응형 */
+@media (max-width: 900px) {
+  .app {
+    margin: 12px;
+  }
+
+  .step {
+    padding: 16px;
+  }
+
+  .setup-card {
+    padding: 16px;
+  }
+
+  .rank-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .rank-label {
+    font-size: 1.3rem;
+  }
+}

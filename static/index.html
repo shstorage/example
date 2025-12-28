@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>배관감육시각화</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+  </head>
+    
+  <body>
+  <!-- Three.js (안정 r128) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<div class="app">
+  <aside class="panel">
+    <h2>가상 배관 배치 (연결형)</h2>
+
+    <label for="threshold">감육 임계값: <span id="thresholdValue">30</span>%</label>
+    <input id="threshold" type="range" min="0" max="100" value="30" />
+
+    <div class="legend">
+      <div class="legend-row"><span class="swatch swatch-green"></span><span>&lt; 임계값</span></div>
+      <div class="legend-row"><span class="swatch swatch-yellow"></span><span>임계값 ~ 임계값+30</span></div>
+      <div class="legend-row"><span class="swatch swatch-red"></span><span>&gt; 임계값+30</span></div>
+    </div>
+
+    <div class="info" id="hoverInfo">
+      <div class="info-title">🔎 Hover 정보</div>
+      <div class="info-body empty">배관 위에 마우스를 올리세요</div>
+    </div>
+
+    <details class="tips">
+      <summary>조작 방법</summary>
+      <ul>
+        <li>좌클릭 드래그: 회전(Orbit)</li>
+        <li>휠: 줌(Zoom)</li>
+        <li>우클릭 또는 Shift+드래그: 팬(Pan)</li>
+      </ul>
+    </details>
+  </aside>
+
+  <main class="viewport">
+    <div id="threeMount" class="three-mount"></div>
+  </main>
+</div>
+    <script src="/static/script.js"></script>
+
+
+  </body>
+  
+</html>

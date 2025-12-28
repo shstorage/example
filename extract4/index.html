@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>노조 창립기념 경품 추첨</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>노조 창립기념 경품 추첨</h1>
+      <p id="globalProgress" class="global-progress">
+        참석 인원과 경품별 인원을 설정한 뒤, 원하는 경품을 선택해 추첨하세요.
+      </p>
+    </header>
+
+    <main>
+      <!-- STEP 0: 설정 화면 -->
+      <section id="step-setup" class="step active">
+        <div class="card setup-card">
+          <h2>참석 인원 및 경품별 당첨 인원 설정</h2>
+
+          <div class="field-group">
+            <label for="totalParticipants">참석 인원 수</label>
+            <div class="field-inline">
+              <input id="totalParticipants" type="number" min="1" placeholder="예: 200" />
+              <span class="field-suffix">명</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <p class="field-label">경품별 당첨 인원 수</p>
+            <div class="rank-grid">
+              <div class="rank-input">
+                <label for="count-spam">스팸</label>
+                <input id="count-spam" type="number" min="0" placeholder="0" />
+                <span>명</span>
+              </div>
+              <div class="rank-input">
+                <label for="count-body">바디케어</label>
+                <input id="count-body" type="number" min="0" placeholder="0" />
+                <span>명</span>
+              </div>
+              <div class="rank-input">
+                <label for="count-lutein">루테인</label>
+                <input id="count-lutein" type="number" min="0" placeholder="0" />
+                <span>명</span>
+              </div>
+              <div class="rank-input">
+                <label for="count-rice">오대쌀</label>
+                <input id="count-rice" type="number" min="0" placeholder="0" />
+                <span>명</span>
+              </div>
+              <div class="rank-input">
+                <label for="count-imvita">아임비타</label>
+                <input id="count-imvita" type="number" min="0" placeholder="0" />
+                <span>명</span>
+              </div>
+              <div class="rank-input">
+                <label for="count-pork">흑돼지</label>
+                <input id="count-pork" type="number" min="0" placeholder="0" />
+                <span>명</span>
+              </div>
+              <div class="rank-input">
+                <label for="count-beef">한우</label>
+                <input id="count-beef" type="number" min="0" placeholder="0" />
+                <span>명</span>
+              </div>
+              <div class="rank-input">
+                <label for="count-airpods">에어팟프로</label>
+                <input id="count-airpods" type="number" min="0" placeholder="0" />
+                <span>명</span>
+              </div>
+              <div class="rank-input">
+                <label for="count-techni">테크니</label>
+                <input id="count-techni" type="number" min="0" placeholder="0" />
+                <span>명</span>
+              </div>
+              <div class="rank-input">
+                <label for="count-ipad">아이패드미니</label>
+                <input id="count-ipad" type="number" min="0" placeholder="0" />
+                <span>명</span>
+              </div>
+              <div class="rank-input">
+                <label for="count-tissue">각티슈</label>
+                <input id="count-tissue" type="number" min="0" placeholder="0" />
+                <span>명</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="config-actions">
+            <button id="setupBtn" class="btn primary">설정 완료</button>
+            <button id="defaultBtn" class="btn ghost">기본값 불러오기</button>
+            <button id="resetBtn" class="btn ghost">초기화</button>
+          </div>
+
+          <p id="setupStatus" class="status-message"></p>
+        </div>
+      </section>
+
+      <!-- 경품 탭 네비게이션 -->
+      <nav id="rankNav" class="rank-nav hidden">
+        <button class="rank-tab" data-key="spam">스팸</button>
+        <button class="rank-tab" data-key="body">바디케어</button>
+        <button class="rank-tab" data-key="lutein">루테인</button>
+        <button class="rank-tab" data-key="rice">오대쌀</button>
+        <button class="rank-tab" data-key="imvita">아임비타</button>
+        <button class="rank-tab" data-key="pork">흑돼지</button>
+        <button class="rank-tab" data-key="beef">한우</button>
+        <button class="rank-tab" data-key="airpods">에어팟프로</button>
+        <button class="rank-tab" data-key="techni">테크니</button>
+        <button class="rank-tab" data-key="ipad">아이패드미니</button>
+        <button class="rank-tab" data-key="tissue">각티슈</button>
+      </nav>
+
+      <!-- 스팸 -->
+      <section id="step-prize-spam" class="step">
+        <div class="slide">
+          <div class="rank-label">스팸</div>
+          <p class="slide-subtitle">스팸 경품 추첨</p>
+          <p class="slide-info">
+            당첨 인원: <span id="quota-spam">0</span>명
+          </p>
+
+          <button class="btn primary slide-draw-btn" id="btn-draw-spam" data-key="spam">
+            스팸 추첨하기
+          </button>
+
+          <p class="slide-status" id="status-prize-spam"></p>
+
+          <div class="winner-display" id="winners-spam"></div>
+
+          <div class="bottom-actions">
+            <button class="btn ghost slide-next-btn" id="btn-next-spam" data-key="spam">
+              다음 경품 화면으로 →
+            </button>
+            <button class="btn ghost btn-to-setup">설정 화면으로</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 바디케어 -->
+      <section id="step-prize-body" class="step">
+        <div class="slide">
+          <div class="rank-label">바디케어</div>
+          <p class="slide-subtitle">바디케어 경품 추첨</p>
+          <p class="slide-info">
+            당첨 인원: <span id="quota-body">0</span>명
+          </p>
+
+          <button class="btn primary slide-draw-btn" id="btn-draw-body" data-key="body">
+            바디케어 추첨하기
+          </button>
+
+          <p class="slide-status" id="status-prize-body"></p>
+
+          <div class="winner-display" id="winners-body"></div>
+
+          <div class="bottom-actions">
+            <button class="btn ghost slide-next-btn" id="btn-next-body" data-key="body">
+              다음 경품 화면으로 →
+            </button>
+            <button class="btn ghost btn-to-setup">설정 화면으로</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 루테인 -->
+      <section id="step-prize-lutein" class="step">
+        <div class="slide">
+          <div class="rank-label">루테인</div>
+          <p class="slide-subtitle">루테인 경품 추첨</p>
+          <p class="slide-info">
+            당첨 인원: <span id="quota-lutein">0</span>명
+          </p>
+
+          <button class="btn primary slide-draw-btn" id="btn-draw-lutein" data-key="lutein">
+            루테인 추첨하기
+          </button>
+
+          <p class="slide-status" id="status-prize-lutein"></p>
+
+          <div class="winner-display" id="winners-lutein"></div>
+
+          <div class="bottom-actions">
+            <button class="btn ghost slide-next-btn" id="btn-next-lutein" data-key="lutein">
+              다음 경품 화면으로 →
+            </button>
+            <button class="btn ghost btn-to-setup">설정 화면으로</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 오대쌀 -->
+      <section id="step-prize-rice" class="step">
+        <div class="slide">
+          <div class="rank-label">오대쌀</div>
+          <p class="slide-subtitle">오대쌀 경품 추첨</p>
+          <p class="slide-info">
+            당첨 인원: <span id="quota-rice">0</span>명
+          </p>
+
+          <button class="btn primary slide-draw-btn" id="btn-draw-rice" data-key="rice">
+            오대쌀 추첨하기
+          </button>
+
+          <p class="slide-status" id="status-prize-rice"></p>
+
+          <div class="winner-display" id="winners-rice"></div>
+
+          <div class="bottom-actions">
+            <button class="btn ghost slide-next-btn" id="btn-next-rice" data-key="rice">
+              다음 경품 화면으로 →
+            </button>
+            <button class="btn ghost btn-to-setup">설정 화면으로</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 아임비타 -->
+      <section id="step-prize-imvita" class="step">
+        <div class="slide">
+          <div class="rank-label">아임비타</div>
+          <p class="slide-subtitle">아임비타 경품 추첨</p>
+          <p class="slide-info">
+            당첨 인원: <span id="quota-imvita">0</span>명
+          </p>
+
+          <button class="btn primary slide-draw-btn" id="btn-draw-imvita" data-key="imvita">
+            아임비타 추첨하기
+          </button>
+
+          <p class="slide-status" id="status-prize-imvita"></p>
+
+          <div class="winner-display" id="winners-imvita"></div>
+
+          <div class="bottom-actions">
+            <button class="btn ghost slide-next-btn" id="btn-next-imvita" data-key="imvita">
+              다음 경품 화면으로 →
+            </button>
+            <button class="btn ghost btn-to-setup">설정 화면으로</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 흑돼지 -->
+      <section id="step-prize-pork" class="step">
+        <div class="slide">
+          <div class="rank-label">흑돼지</div>
+          <p class="slide-subtitle">흑돼지 경품 추첨</p>
+          <p class="slide-info">
+            당첨 인원: <span id="quota-pork">0</span>명
+          </p>
+
+          <button class="btn primary slide-draw-btn" id="btn-draw-pork" data-key="pork">
+            흑돼지 추첨하기
+          </button>
+
+          <p class="slide-status" id="status-prize-pork"></p>
+
+          <div class="winner-display" id="winners-pork"></div>
+
+          <div class="bottom-actions">
+            <button class="btn ghost slide-next-btn" id="btn-next-pork" data-key="pork">
+              다음 경품 화면으로 →
+            </button>
+            <button class="btn ghost btn-to-setup">설정 화면으로</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 한우 -->
+      <section id="step-prize-beef" class="step">
+        <div class="slide">
+          <div class="rank-label">한우</div>
+          <p class="slide-subtitle">한우 경품 추첨</p>
+          <p class="slide-info">
+            당첨 인원: <span id="quota-beef">0</span>명
+          </p>
+
+          <button class="btn primary slide-draw-btn" id="btn-draw-beef" data-key="beef">
+            한우 추첨하기
+          </button>
+
+          <p class="slide-status" id="status-prize-beef"></p>
+
+          <div class="winner-display" id="winners-beef"></div>
+
+          <div class="bottom-actions">
+            <button class="btn ghost slide-next-btn" id="btn-next-beef" data-key="beef">
+              다음 경품 화면으로 →
+            </button>
+            <button class="btn ghost btn-to-setup">설정 화면으로</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 에어팟프로 (로또볼) -->
+      <section id="step-prize-airpods" class="step">
+        <div class="slide">
+          <div class="rank-label">에어팟프로</div>
+          <p class="slide-subtitle">에어팟프로 경품 추첨</p>
+          <p class="slide-info">
+            당첨 인원: <span id="quota-airpods">0</span>명
+          </p>
+
+          <div class="lotto-wrapper" id="lotto-wrapper-airpods"></div>
+
+          <button class="btn primary slide-draw-btn" id="btn-draw-airpods" data-key="airpods">
+            에어팟프로 추첨하기
+          </button>
+
+          <p class="slide-status" id="status-prize-airpods"></p>
+
+          <div class="winner-display" id="winners-airpods"></div>
+
+          <div class="bottom-actions">
+            <button class="btn ghost slide-next-btn" id="btn-next-airpods" data-key="airpods">
+              다음 경품 화면으로 →
+            </button>
+            <button class="btn ghost btn-to-setup">설정 화면으로</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 테크니 (일반 추첨) -->
+      <section id="step-prize-techni" class="step">
+        <div class="slide">
+          <div class="rank-label">테크니</div>
+          <p class="slide-subtitle">테크니 경품 추첨</p>
+          <p class="slide-info">
+            당첨 인원: <span id="quota-techni">0</span>명
+          </p>
+
+          <button class="btn primary slide-draw-btn" id="btn-draw-techni" data-key="techni">
+            테크니 추첨하기
+          </button>
+
+          <p class="slide-status" id="status-prize-techni"></p>
+
+          <div class="winner-display" id="winners-techni"></div>
+
+          <div class="bottom-actions">
+            <button class="btn ghost slide-next-btn" id="btn-next-techni" data-key="techni">
+              다음 경품 화면으로 →
+            </button>
+            <button class="btn ghost btn-to-setup">설정 화면으로</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 아이패드미니 (로또볼) -->
+      <section id="step-prize-ipad" class="step">
+        <div class="slide">
+          <div class="rank-label">아이패드미니</div>
+          <p class="slide-subtitle">아이패드미니 경품 추첨</p>
+          <p class="slide-info">
+            당첨 인원: <span id="quota-ipad">0</span>명
+          </p>
+
+          <div class="lotto-wrapper" id="lotto-wrapper-ipad"></div>
+
+          <button class="btn primary slide-draw-btn" id="btn-draw-ipad" data-key="ipad">
+            아이패드미니 추첨하기
+          </button>
+
+          <p class="slide-status" id="status-prize-ipad"></p>
+
+          <div class="winner-display" id="winners-ipad"></div>
+
+          <div class="bottom-actions">
+            <button class="btn ghost slide-next-btn" id="btn-next-ipad" data-key="ipad">
+              다음 경품 화면으로 →
+            </button>
+            <button class="btn ghost btn-to-setup">설정 화면으로</button>
+            <button class="btn ghost slide-restart-btn" id="btn-restart" style="display:none;">
+              처음부터 다시 시작하기
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 각티슈 -->
+      <section id="step-prize-tissue" class="step">
+        <div class="slide">
+          <div class="rank-label">각티슈</div>
+          <p class="slide-subtitle">각티슈 경품 추첨</p>
+          <p class="slide-info">
+            당첨 인원: <span id="quota-tissue">0</span>명
+          </p>
+
+          <button class="btn primary slide-draw-btn" id="btn-draw-tissue" data-key="tissue">
+            각티슈 추첨하기
+          </button>
+
+          <p class="slide-status" id="status-prize-tissue"></p>
+
+          <div class="winner-display" id="winners-tissue"></div>
+
+          <div class="bottom-actions">
+            <button class="btn ghost slide-next-btn" id="btn-next-tissue" data-key="tissue">
+              다음 경품 화면으로 →
+            </button>
+            <button class="btn ghost btn-to-setup">설정 화면으로</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>참석자는 1번부터 연속 번호로 부여되며, 한 번 당첨된 번호는 다시 뽑히지 않습니다.</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
